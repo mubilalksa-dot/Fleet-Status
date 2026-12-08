@@ -1,0 +1,10 @@
+services:
+  api:
+    build: .
+    image: fleet-status-api:local
+    ports:
+      - "8000:8000"
+    environment:
+      FLEET_DATA: /srv/app/data/vehicles.csv
+    restart: unless-stopped
+    read_only: true
